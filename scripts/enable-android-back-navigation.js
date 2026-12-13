@@ -1,8 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
-const javaRoot = path.join(root, 'android', 'app', 'src', 'main', 'java');
+const javaRoot = path.resolve(__dirname, '..', 'android', 'app', 'src', 'main', 'java');
 
 function findMainActivity(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -21,11 +20,13 @@ if (!activityPath) throw new Error('MainActivity.java was not found.');
 
 let source = fs.readFileSync(activityPath, 'utf8');
 if (!source.includes('OnBackPressedCallback')) {
-  source = source.replace(/(package [^;]+;)/, '$1\n\nimport androidx.activity.OnBackPressedCallback;');
-  const onCreate = '    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);';
-  if (!source.includes(onCreate)) throw new Error('Expected Capacitor MainActivity onCreate method was not found.');
-  source = source.replace(onCreate, onCreate + `
-        // Intercept Android system Back and ask the web app to navigate first.
+  source = source.replace(/(package [^;]+;)/, '$1\n\nimport android.os.Bundle;\nimport androidx.activity.OnBackPressedCallback;');
+  const classClose = source.lastIndexOf('}');
+  if (classClose < 0) throw new Error('Could not locate MainActivity class body.');
+  const handler = `
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -46,7 +47,10 @@ if (!source.includes('OnBackPressedCallback')) {
                     }
                 );
             }
-        });`);
+        });
+    }
+`;
+  source = source.slice(0, classClose) + handler + '\\n' + source.slice(classClose);
   fs.writeFileSync(activityPath, source);
 }
 console.log('Installed AndroidX Back dispatcher integration for Range Ops.');

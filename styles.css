@@ -667,3 +667,23 @@ footer {
   visibility: hidden;
   pointer-events: none;
 }
+
+
+/* MSD portrait artwork is framed to show the horizontal logo lockup. */
+.footer-brand img {
+  width: 92px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 47%;
+  border-radius: 2px;
+}
+.app-splash img {
+  display: block;
+  width: min(82vw, 420px);
+  height: min(45vh, 230px);
+  max-height: 45vh;
+  object-fit: cover;
+  object-position: center 47%;
+  border-radius: 4px;
+  box-shadow: 0 18px 55px #0008;
+}

@@ -404,3 +404,12 @@ if (!isNativeApp && 'serviceWorker' in navigator) {
       .catch(() => { if ($('status')) $('status').textContent = 'Offline unavailable'; });
   });
 }
+
+
+// Dismiss the branded launch screen after the first page has rendered.
+window.addEventListener('load', () => {
+  const splash = document.getElementById('appSplash');
+  if (!splash) return;
+  window.setTimeout(() => splash.classList.add('is-hidden'), 650);
+  window.setTimeout(() => splash.remove(), 1000);
+});

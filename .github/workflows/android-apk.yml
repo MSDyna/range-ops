@@ -1,4 +1,5 @@
 name: Build Range Ops Android APK
+# Rebuild after MSD branding and Android Back navigation corrections.
 
 on:
   workflow_dispatch:

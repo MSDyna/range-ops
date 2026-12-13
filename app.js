@@ -61,6 +61,31 @@ function restoreNavigationState(state) {
 history.replaceState(navigationState('home'), '', window.location.href);
 window.addEventListener('popstate', event => restoreNavigationState(event.state));
 
+// Shared handler called by the native Android Activity for the phone Back button.
+// Return true when Range Ops handled the press; false lets Android exit/minimize normally.
+window.rangeOpsHandleBack = function() {
+  const currentSection = sections.find(section => !$(section)?.classList.contains('hidden')) || 'home';
+  if (currentSection === 'home') return false;
+
+  if (history.state?.rangeBuddy && history.state.section && history.state.section !== 'home' && history.length > 1) {
+    history.back();
+  } else {
+    show('home', 'replace');
+  }
+  return true;
+};
+
+// Keyboard Back/Escape fallback for devices and desktop testing.
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' && event.key !== 'BrowserBack') return;
+  const handled = window.rangeOpsHandleBack();
+  if (handled) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+
 // Navigation
 $('courses')?.addEventListener('click', () => show('courseList'));
 $('safety')?.addEventListener('click', () => show('safetyView'));

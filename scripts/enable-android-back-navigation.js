@@ -53,6 +53,6 @@ const handler = `
     }
 `;
 
-source = source.slice(0, classClose) + handler + '\\n' + source.slice(classClose);
+source = source.slice(0, classClose) + handler + '\n' + source.slice(classClose);
 fs.writeFileSync(activityPath, source);
 console.log('Installed native Android Back-button routing in MainActivity.');

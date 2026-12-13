@@ -8,6 +8,7 @@ on:
     paths:
       - .github/workflows/android-apk.yml
       - index.html
+      - scripts/enable-android-back-navigation.js
       - styles.css
       - app.js
       - icons/**
@@ -51,6 +52,9 @@ jobs:
 
       - name: Enable Android microphone permissions
         run: node scripts/enable-android-microphone.js
+
+      - name: Enable native Android Back navigation
+        run: node scripts/enable-android-back-navigation.js
 
       - name: Apply Range Ops launcher icon
         run: node scripts/apply-android-icon.js

@@ -67,7 +67,9 @@ window.rangeOpsHandleBack = function() {
   const currentSection = sections.find(section => !$(section)?.classList.contains('hidden')) || 'home';
   if (currentSection === 'home') return false;
 
-  if (history.state?.rangeBuddy && history.state.section && history.state.section !== 'home' && history.length > 1) {
+  // If the current entry belongs to Range Ops, move back through the app stack.
+  // Otherwise return safely to Home rather than allowing Android to close the app.
+  if (history.state?.rangeBuddy && history.state.section === currentSection && history.length > 1) {
     history.back();
   } else {
     show('home', 'replace');
@@ -435,6 +437,6 @@ if (!isNativeApp && 'serviceWorker' in navigator) {
 window.addEventListener('load', () => {
   const splash = document.getElementById('appSplash');
   if (!splash) return;
-  window.setTimeout(() => splash.classList.add('is-hidden'), 650);
-  window.setTimeout(() => splash.remove(), 1000);
+  window.setTimeout(() => splash.classList.add('is-hidden'), 2000);
+  window.setTimeout(() => splash.remove(), 2300);
 });

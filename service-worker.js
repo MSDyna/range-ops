@@ -1,4 +1,4 @@
-const CACHE = 'range-ops-v105';
+const CACHE = 'range-ops-v106';
 const FILES = [
   './',
   './index.html',
@@ -18,7 +18,8 @@ const FILES = [
   './resources/DryFire Training Program.pdf',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
-  './assets/topo-pattern.svg'
+  './assets/topo-pattern.svg',
+  './assets/msd-logo.webp'
 ];
 
 self.addEventListener('install', event => {

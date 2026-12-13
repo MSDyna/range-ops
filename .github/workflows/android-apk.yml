@@ -7,6 +7,10 @@ on:
       - main
     paths:
       - .github/workflows/android-apk.yml
+      - index.html
+      - styles.css
+      - app.js
+      - icons/**
   pull_request:
     branches:
       - main

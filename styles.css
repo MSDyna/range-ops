@@ -598,3 +598,68 @@ footer { background:#1B241D; color:var(--muted); }
   #safetyView .rule-list article { transition: none; }
 }
 
+
+
+/* Safe-area spacing keeps the sticky app header clear of the phone status bar. */
+header {
+  padding-top: calc(17px + env(safe-area-inset-top, 0px));
+}
+
+/* Compact Range Ops footer branding. */
+footer {
+  align-items: center;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+.footer-brand img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  opacity: .9;
+}
+
+/* Short branded launch screen while the app initializes. */
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #151a16;
+  color: var(--gold);
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.app-splash img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+.app-splash span {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: .14em;
+}
+.app-splash small {
+  color: var(--muted);
+  font-size: .65rem;
+  letter-spacing: .18em;
+}
+.app-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

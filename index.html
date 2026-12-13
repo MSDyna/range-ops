@@ -63,42 +63,6 @@
 </section>
 
 
-<section id="incidentReportScreen" class="hidden">
-  <button class="back" data-home type="button">‹ Home</button>
-  <p class="gold">ADMINISTRATIVE DOCUMENTATION</p><h2>Incident Report</h2>
-  <p class="muted">Record event details, observations, outcomes, and follow-up. Entries are saved on this device and can be printed or saved as PDF.</p>
-  <form id="incidentReportForm" class="incident-form">
-    <div class="incident-form-section"><h3>Report details</h3><div class="incident-grid">
-      <label>Report number<input id="irNumber" maxlength="60" placeholder="Optional reference"></label>
-      <label>Date of report<input id="irDate" type="date" required></label>
-      <label>Date of event<input id="irEventDate" type="date"></label>
-      <label>Time of event<input id="irEventTime" type="time"></label>
-      <label class="incident-full">Location<input id="irLocation" maxlength="180" placeholder="Location or facility"></label>
-      <label>Reporting person<input id="irReporter" maxlength="120"></label>
-      <label>Team / Unit<input id="irTeam" maxlength="120"></label>
-    </div></div>
-    <div class="incident-form-section"><h3>Conditions & documentation</h3><div class="incident-grid">
-      <label>Conditions<input id="irConditions" maxlength="160" placeholder="Weather or general conditions"></label>
-      <label>Lighting<select id="irLighting"><option value="">Not specified</option><option>Day</option><option>Night</option><option>Indoor</option><option>Other</option></select></label>
-      <label>Photographs<select id="irPhotos"><option value="Not specified">Not specified</option><option>Yes</option><option>No</option></select></label>
-      <label>Video<select id="irVideo"><option value="Not specified">Not specified</option><option>Yes</option><option>No</option></select></label>
-    </div></div>
-    <div class="incident-form-section"><h3>Event documentation</h3>
-      <label>Event summary<textarea id="irSummary" rows="4" maxlength="3000" placeholder="Briefly describe what occurred."></textarea></label>
-      <label>Observations<textarea id="irObservations" rows="4" maxlength="3000" placeholder="Record relevant observations and facts."></textarea></label>
-      <label>Outcome / result<textarea id="irOutcome" rows="3" maxlength="2000" placeholder="Document the outcome."></textarea></label>
-      <label>Recommendations<textarea id="irRecommendations" rows="3" maxlength="2000" placeholder="Document administrative recommendations and follow-up."></textarea></label>
-    </div>
-    <div class="incident-form-actions">
-      <button class="primary" type="submit">Save Report</button>
-      <button class="secondary" id="irPrint" type="button">Print / Save PDF</button>
-      <button class="secondary" id="irNew" type="button">New Report</button>
-    </div>
-    <p id="irStatus" class="tiny muted" role="status" aria-live="polite">Reports are stored locally on this device.</p>
-  </form>
-  <div class="incident-saved"><h3>Saved reports</h3><div id="irSavedList" class="course-list"></div></div>
-</section>
-
 <section id="drillLibraryScreen" class="hidden">
   <button class="back" id="drillBackHome" type="button">‹ Home</button>
   <h2>Drill Library</h2>
@@ -302,7 +266,6 @@
 <div id="easterEggMessage" class="easter-egg-message" role="status" aria-live="polite" hidden>Developed by Michael South<br>🖕😎</div>
 <footer><div class="footer-brand"><img src="assets/msd-logo.webp" alt="Michael South Dynamics"></div><span>Reference &amp; timer</span></footer>
 <script src="app.js"></script>
-<script src="incident-report.js"></script>
 <script src="qualifications.js"></script>
 <script src="training-center.js"></script>
 <script src="drills.js"></script>

@@ -12,6 +12,7 @@ on:
       - scripts/enable-android-back-navigation.js
       - styles.css
       - app.js
+      - incident-report.js
       - icons/**
       - assets/**
   pull_request:

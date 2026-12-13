@@ -8,7 +8,7 @@ let activeStageIndex = 0;
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'v1.0';
 
-const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'qualificationEditor', 'stageEditor', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen', 'dryFireHome', 'dryFireLesson', 'liveFireHome', 'trainingJournal', 'trainingChallenges', 'incidentReportScreen'];
+const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'qualificationEditor', 'stageEditor', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen', 'dryFireHome', 'dryFireLesson', 'liveFireHome', 'trainingJournal', 'trainingChallenges'];
 
 // Keep the browser's history in sync with the app's in-page navigation.
 function navigationState(id) {
@@ -90,7 +90,6 @@ window.addEventListener('keydown', event => {
 
 // Navigation
 $('courses')?.addEventListener('click', () => show('courseList'));
-$('incidentReportLink')?.addEventListener('click', () => { window.initIncidentReport?.(); show('incidentReportScreen'); });
 $('safety')?.addEventListener('click', () => show('safetyView'));
 $('medical')?.addEventListener('click', () => show('medicalView'));
 $('hitFactorLink')?.addEventListener('click', () => show('hitFactorScreen'));

@@ -26,8 +26,8 @@ jobs:
             node --check "$file"
           done
 
-      - name: Validate qualification data
-        run: python -m json.tool stages.json > /dev/null
+      # Qualification courses and stages are user-created and stored locally
+      # by the app. There is no repository-level stages.json to validate.
 
       - name: Validate local assets and active timer references
         run: |
@@ -111,7 +111,7 @@ jobs:
                           i += 2
                           continue
                   elif quote:
-                      if char == "\\\\":
+                      if char == "\\":
                           i += 2
                           continue
                       if char == quote:

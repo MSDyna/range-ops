@@ -50,7 +50,7 @@ if (!source.includes('OnBackPressedCallback')) {
         });
     }
 `;
-  source = source.slice(0, classClose) + handler + '\\n' + source.slice(classClose);
+  source = source.slice(0, classClose) + handler + '\n' + source.slice(classClose);
   fs.writeFileSync(activityPath, source);
 }
 console.log('Installed AndroidX Back dispatcher integration for Range Ops.');

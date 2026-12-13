@@ -1,4 +1,4 @@
-const CACHE = 'range-ops-v106';
+const CACHE = 'range-ops-v107';
 const FILES = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ const FILES = [
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './assets/topo-pattern.svg',
-  './assets/msd-logo.webp'
+  './assets/msd-mark-transparent.png'
 ];
 
 self.addEventListener('install', event => {

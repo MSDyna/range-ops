@@ -10,9 +10,7 @@ function findMainActivity(directory) {
     if (entry.isDirectory()) {
       const found = findMainActivity(fullPath);
       if (found) return found;
-    } else if (entry.isFile() && entry.name === 'MainActivity.java') {
-      return fullPath;
-    }
+    } else if (entry.isFile() && entry.name === 'MainActivity.java') return fullPath;
   }
   return null;
 }
@@ -22,37 +20,33 @@ const activityPath = findMainActivity(javaRoot);
 if (!activityPath) throw new Error('MainActivity.java was not found.');
 
 let source = fs.readFileSync(activityPath, 'utf8');
-if (source.includes('rangeOpsHandleBack')) {
-  console.log('Range Ops native Back handling is already installed.');
-  process.exit(0);
-}
-
-const classClose = source.lastIndexOf('}');
-if (classClose < 0) throw new Error('Could not locate the MainActivity class body.');
-
-const handler = `
-    // Let the web app navigate its own screen stack before Android exits the activity.
-    private void finishBackPressIfUnhandled() {
-        super.onBackPressed();
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (getBridge() == null || getBridge().getWebView() == null) {
-            finishBackPressIfUnhandled();
-            return;
-        }
-        getBridge().getWebView().evaluateJavascript(
-            "(function(){ return !!(window.rangeOpsHandleBack && window.rangeOpsHandleBack()); })()",
-            result -> {
-                if (!"true".equals(result)) {
-                    finishBackPressIfUnhandled();
+if (!source.includes('OnBackPressedCallback')) {
+  source = source.replace(/(package [^;]+;)/, '$1\n\nimport androidx.activity.OnBackPressedCallback;');
+  const onCreate = '    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);';
+  if (!source.includes(onCreate)) throw new Error('Expected Capacitor MainActivity onCreate method was not found.');
+  source = source.replace(onCreate, onCreate + `
+        // Intercept Android system Back and ask the web app to navigate first.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() == null || getBridge().getWebView() == null) {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                    return;
                 }
+                getBridge().getWebView().evaluateJavascript(
+                    "(function(){ return !!(window.rangeOpsHandleBack && window.rangeOpsHandleBack()); })()",
+                    result -> {
+                        if (!"true".equals(result)) {
+                            setEnabled(false);
+                            getOnBackPressedDispatcher().onBackPressed();
+                            setEnabled(true);
+                        }
+                    }
+                );
             }
-        );
-    }
-`;
-
-source = source.slice(0, classClose) + handler + '\n' + source.slice(classClose);
-fs.writeFileSync(activityPath, source);
-console.log('Installed native Android Back-button routing in MainActivity.');
+        });`);
+  fs.writeFileSync(activityPath, source);
+}
+console.log('Installed AndroidX Back dispatcher integration for Range Ops.');

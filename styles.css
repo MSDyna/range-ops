@@ -716,3 +716,17 @@ footer {
   border-radius: 0;
   opacity: 1;
 }
+
+
+/* Reduce footer height and logo size. */
+footer {
+  padding: 8px 14px;
+  font-size: .6rem;
+}
+.footer-brand {
+  min-height: 34px;
+}
+.footer-brand img {
+  width: 84px;
+  height: 34px;
+}

@@ -69,7 +69,7 @@ jobs:
           for filename in ["app.js", "qualifications.js", "drills.js", "drill-library.js",
                            "shot-timer.js", "stage-timer.js", "training-center.js"]:
               source = Path(filename).read_text(encoding="utf-8")
-              for value in re.findall(r"\\$\\(['\\"]([^'\\"]+)['\\"]\\)", source):
+              for value in re.findall(r"\\$\\('([^']+)'\\)", source) + re.findall(r'\\$\\("([^"]+)"\\)', source):
                   if value not in known_ids:
                       missing_refs.append(f"{filename}: #{value}")
           if missing_refs:

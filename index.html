@@ -193,7 +193,7 @@
     <button class="secondary" id="editStage" type="button">Edit Stage</button>
     <button class="secondary danger" id="deleteStage" type="button">Delete Stage</button>
   </div>
-  <div class="timer-interface stage-timer-interface stage-clock" data-stage-countdown><div class="timer-interface-header"><span>STAGE TIMER</span><span class="interface-status" data-timer-status>READY</span></div><div class="timer-interface-display stage-clock-display" data-timer-display>00.00</div><label class="timer-duration-label">Enter Duration<input class="timer-duration-input" data-timer-duration type="text" inputmode="decimal" value="0" aria-label="Stage timer duration in seconds, hundredths optional"></label><div class="timer-interface-actions"><button type="button" data-timer-start>START</button><button type="button" data-timer-reset>RESET</button></div><div class="stage-timer-interface-footer">GENERAL-PURPOSE COUNTDOWN</div></div>
+  <div class="timer-interface stage-timer-interface stage-clock" data-stage-countdown><div class="timer-interface-header"><span>STAGE TIMER</span><span class="interface-status" data-timer-status>READY</span></div><div class="timer-interface-display stage-clock-display" data-timer-display>00.00</div><label class="timer-duration-label">Countdown Duration (seconds)<input class="timer-duration-input" data-timer-duration type="text" inputmode="decimal" value="00.00" placeholder="00.00" maxlength="6" aria-label="Stage countdown duration in seconds and hundredths"></label><div class="timer-interface-actions"><button type="button" data-timer-start>START</button><button type="button" data-timer-reset>RESET</button></div><div class="stage-timer-interface-footer">GENERAL-PURPOSE COUNTDOWN</div></div>
 <div class="stage-navigation"><button class="secondary" id="previousStage" type="button">‹ Previous Stage</button><button class="primary" id="nextStage" type="button">Continue to Next Stage ›</button></div>
 </section>
 
@@ -204,6 +204,13 @@
     <label>Qualification Name<input id="qualificationName" type="text" maxlength="100" required placeholder="Enter qualification name"></label>
     <label>Round Count / Summary<input id="qualificationRounds" type="text" maxlength="120" placeholder="Optional"></label>
     <label>Qualification Standard<textarea id="qualificationStandard" rows="3" maxlength="600" placeholder="Optional score or completion standard"></textarea></label>
+    <div class="qualification-stage-builder">
+      <div class="qualification-stage-builder-heading">
+        <div><h3>Stages</h3><p class="tiny muted">Add the stages and countdown durations before saving this qualification.</p></div>
+        <button class="secondary" id="qualificationAddStage" type="button">+ Add Stage</button>
+      </div>
+      <div id="qualificationDraftStages" class="qualification-draft-stages"></div>
+    </div>
     <div class="qualification-actions">
       <button class="primary" type="submit">Save Qualification</button>
       <button class="secondary" id="qualificationFormCancel" type="button">Cancel</button>

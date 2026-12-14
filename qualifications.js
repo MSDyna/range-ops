@@ -155,7 +155,7 @@
     $("stageEditorHeading").textContent = stage ? "Edit Stage" : "Add Stage";
     $("stageName").value = stage?.title || "";
     $("stageDescription").value = stage?.description || "";
-    $("stageParSeconds").value = stage?.parSeconds == null ? "" : String(stage.parSeconds);
+    $("stageParSeconds").value = stage?.parSeconds == null ? "" : Number(stage.parSeconds).toFixed(2);
     show("stageEditor");
   }
 
@@ -228,8 +228,8 @@
     if (!activeCourse) return;
     const rawDuration = $("stageParSeconds").value.trim();
     const parSeconds = rawDuration === "" ? null : Number(rawDuration);
-    if (parSeconds !== null && (!Number.isFinite(parSeconds) || parSeconds < 0 || parSeconds > 999.99)) {
-      alert("Enter a countdown from 0 to 999.99 seconds, or leave it blank.");
+    if (parSeconds !== null && (!/^\\d{1,3}(?:\\.\\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
+      alert("Enter a countdown from 0.01 to 999.99 seconds in 00.00 format, or leave it blank.");
       return;
     }
     const stage = {

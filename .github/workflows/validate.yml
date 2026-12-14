@@ -1,4 +1,4 @@
-name: Validate Range Utility
+name: Validate Range Ops
 
 on:
   pull_request:
@@ -22,9 +22,60 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          for file in app.js drills.js drill-library.js stage-timer.js shot-timer.js; do
+          for file in app.js qualifications.js drills.js drill-library.js stage-timer.js shot-timer.js training-center.js; do
             node --check "$file"
           done
+
+
+      - name: Validate app screen markup and JavaScript references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          class IdParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  value = dict(attrs).get("id")
+                  if value:
+                      self.ids.append(value)
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          parser = IdParser()
+          parser.feed(html)
+          duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
+          if duplicates:
+              raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
+
+          if "paste the remaining original section HTML here" in html or "Basic navigation demo" in html:
+              raise SystemExit("Incomplete/demo app markup detected in index.html")
+
+          required = [
+              "home", "hitFactorScreen", "shotTimerScreen", "safetyView", "medicalView",
+              "courseList", "courseDetail", "stageDetail", "qualificationEditor",
+              "stageEditor", "drillLibraryScreen", "drillEditorScreen", "drillDetailScreen",
+              "dryFireHome", "dryFireLesson", "liveFireHome", "trainingJournal",
+              "trainingChallenges"
+          ]
+          missing = sorted(set(required) - set(parser.ids))
+          if missing:
+              raise SystemExit("Required app screens are missing: " + ", ".join(missing))
+
+          known_ids = set(parser.ids)
+          missing_refs = []
+          for filename in ["app.js", "qualifications.js", "drills.js", "drill-library.js",
+                           "shot-timer.js", "stage-timer.js", "training-center.js"]:
+              source = Path(filename).read_text(encoding="utf-8")
+              for value in re.findall(r"\\$\\(['\\"]([^'\\"]+)['\\"]\\)", source):
+                  if value not in known_ids:
+                      missing_refs.append(f"{filename}: #{value}")
+          if missing_refs:
+              raise SystemExit("JavaScript references missing HTML IDs:\\n" + "\\n".join(missing_refs))
+          print(f"Validated {len(parser.ids)} unique HTML IDs and required app screens.")
+          PY
 
       # Qualification courses and stages are user-created and stored locally
       # by the app. There is no repository-level stages.json to validate.
@@ -96,7 +147,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          for filename in ["styles.css", "drill-library.css", "timer-styles.css"]:
+          for filename in ["styles.css", "drill-library.css", "timer-styles.css", "training-center.css", "qualification-manager.css"]:
               text = Path(filename).read_text(encoding="utf-8")
               depth = 0
               quote = None

@@ -194,7 +194,7 @@
         alert("Enter a name for Stage " + (index + 1) + ".");
         return;
       }
-      if (parSeconds !== null && (!/^\d{1,3}(?:\.\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
+      if (parSeconds === null || !/^\d{1,3}(?:\.\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99) {
         alert("Enter a valid countdown for Stage " + (index + 1) + " in 00.00 seconds format.");
         return;
       }

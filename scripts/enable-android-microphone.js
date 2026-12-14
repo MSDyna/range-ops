@@ -9,7 +9,8 @@ if (!fs.existsSync(manifestPath)) {
 let manifest = fs.readFileSync(manifestPath, "utf8");
 const permissions = [
   "android.permission.RECORD_AUDIO",
-  "android.permission.MODIFY_AUDIO_SETTINGS"
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.VIBRATE"
 ];
 
 for (const permission of permissions) {
@@ -20,4 +21,4 @@ for (const permission of permissions) {
 }
 
 fs.writeFileSync(manifestPath, manifest);
-console.log("Enabled Android microphone permissions for the shot timer.");
+console.log("Enabled Android microphone and vibration permissions for Range Ops timers.");

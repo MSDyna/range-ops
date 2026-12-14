@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   let editingQualificationId = null;
   let editingStageIndex = -1;
+  let draftStages = [];
 
   function makeId(prefix) {
     if (window.crypto?.randomUUID) return prefix + "-" + window.crypto.randomUUID();
@@ -70,8 +71,84 @@
     $("qualificationName").value = course?.name || "";
     $("qualificationRounds").value = course?.rounds || "";
     $("qualificationStandard").value = course?.standard || "";
+    draftStages = (course?.stages || []).map(stage => ({
+      id: stage.id || makeId("stage"),
+      title: stage.title || "",
+      description: stage.description || "",
+      parSeconds: stage.parSeconds == null ? "" : Number(stage.parSeconds).toFixed(2)
+    }));
+    renderDraftStages();
     show("qualificationEditor");
   }
+
+  function renderDraftStages() {
+    const root = $("qualificationDraftStages");
+    if (!root) return;
+    root.replaceChildren();
+    if (!draftStages.length) {
+      const empty = document.createElement("p");
+      empty.className = "tiny muted qualification-stage-empty";
+      empty.textContent = "No stages added yet.";
+      root.append(empty);
+      return;
+    }
+    draftStages.forEach((stage, index) => {
+      const card = document.createElement("article");
+      card.className = "qualification-draft-stage";
+      const heading = document.createElement("div");
+      heading.className = "qualification-draft-stage-heading";
+      const title = document.createElement("strong");
+      title.textContent = "Stage " + (index + 1);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "secondary danger";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        draftStages.splice(index, 1);
+        renderDraftStages();
+      });
+      heading.append(title, remove);
+      const nameLabel = document.createElement("label");
+      nameLabel.textContent = "Stage Name";
+      const name = document.createElement("input");
+      name.type = "text";
+      name.maxLength = 100;
+      name.required = true;
+      name.placeholder = "Enter stage name";
+      name.value = stage.title;
+      name.addEventListener("input", () => { stage.title = name.value; });
+      nameLabel.append(name);
+      const descriptionLabel = document.createElement("label");
+      descriptionLabel.textContent = "Stage Description";
+      const description = document.createElement("textarea");
+      description.rows = 3;
+      description.maxLength = 2400;
+      description.placeholder = "Optional stage briefing or notes";
+      description.value = stage.description;
+      description.addEventListener("input", () => { stage.description = description.value; });
+      descriptionLabel.append(description);
+      const durationLabel = document.createElement("label");
+      durationLabel.textContent = "Countdown Duration (seconds)";
+      const duration = document.createElement("input");
+      duration.type = "text";
+      duration.inputMode = "decimal";
+      duration.maxLength = 6;
+      duration.placeholder = "00.00";
+      duration.value = stage.parSeconds;
+      duration.setAttribute("aria-label", "Stage " + (index + 1) + " countdown duration in seconds and hundredths");
+      duration.addEventListener("input", () => { stage.parSeconds = duration.value; });
+      durationLabel.append(duration);
+      card.append(heading, nameLabel, descriptionLabel, durationLabel);
+      root.append(card);
+    });
+  }
+
+  $("qualificationAddStage")?.addEventListener("click", () => {
+    draftStages.push({ id: makeId("stage"), title: "", description: "", parSeconds: "" });
+    renderDraftStages();
+    const inputs = $("qualificationDraftStages")?.querySelectorAll("input");
+    inputs?.[inputs.length - 2]?.focus();
+  });
 
   function openStageEditor(stage = null, index = -1) {
     editingStageIndex = index;
@@ -107,15 +184,31 @@
       standard: $("qualificationStandard").value.trim()
     };
     if (!values.name) return;
+    const stages = [];
+    for (let index = 0; index < draftStages.length; index++) {
+      const draft = draftStages[index];
+      const title = String(draft.title || "").trim();
+      const rawDuration = String(draft.parSeconds ?? "").trim();
+      const parSeconds = rawDuration === "" ? null : Number(rawDuration);
+      if (!title) {
+        alert("Enter a name for Stage " + (index + 1) + ".");
+        return;
+      }
+      if (parSeconds !== null && (!/^\\d{1,3}(?:\\.\\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
+        alert("Enter a valid countdown for Stage " + (index + 1) + " in 00.00 seconds format.");
+        return;
+      }
+      stages.push({ id: draft.id || makeId("stage"), title: title.slice(0, 100), description: String(draft.description || "").slice(0, 2400), parSeconds });
+    }
     let course;
     const previous = editingQualificationId ? courses.find(item => item.id === editingQualificationId) : null;
     const previousValues = previous ? { name: previous.name, rounds: previous.rounds, standard: previous.standard } : null;
     if (editingQualificationId) {
       course = previous;
       if (!course) return;
-      Object.assign(course, values);
+      Object.assign(course, values, { stages });
     } else {
-      course = { id: makeId("qualification"), ...values, stages: [] };
+      course = { id: makeId("qualification"), ...values, stages };
       courses.push(course);
     }
     if (!save()) {

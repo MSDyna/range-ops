@@ -9,11 +9,17 @@ on:
     paths:
       - .github/workflows/android-apk.yml
       - index.html
-      - scripts/enable-android-back-navigation.js
-      - styles.css
-      - app.js
+      - '**/*.js'
+      - '**/*.css'
+      - manifest.webmanifest
+      - service-worker.js
+      - package.json
+      - package-lock.json
+      - capacitor.config.json
+      - scripts/**
       - icons/**
       - assets/**
+      - resources/**
   pull_request:
     branches:
       - main

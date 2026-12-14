@@ -194,7 +194,7 @@
         alert("Enter a name for Stage " + (index + 1) + ".");
         return;
       }
-      if (parSeconds !== null && (!/^\\d{1,3}(?:\\.\\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
+      if (parSeconds !== null && (!/^\d{1,3}(?:\.\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
         alert("Enter a valid countdown for Stage " + (index + 1) + " in 00.00 seconds format.");
         return;
       }
@@ -202,7 +202,7 @@
     }
     let course;
     const previous = editingQualificationId ? courses.find(item => item.id === editingQualificationId) : null;
-    const previousValues = previous ? { name: previous.name, rounds: previous.rounds, standard: previous.standard } : null;
+    const previousValues = previous ? { name: previous.name, rounds: previous.rounds, standard: previous.standard, stages: previous.stages } : null;
     if (editingQualificationId) {
       course = previous;
       if (!course) return;
@@ -228,8 +228,8 @@
     if (!activeCourse) return;
     const rawDuration = $("stageParSeconds").value.trim();
     const parSeconds = rawDuration === "" ? null : Number(rawDuration);
-    if (parSeconds !== null && (!/^\\d{1,3}(?:\\.\\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
-      alert("Enter a countdown from 0.01 to 999.99 seconds in 00.00 format, or leave it blank.");
+    if (parSeconds === null || (!/^\d{1,3}(?:\.\d{1,2})?$/.test(rawDuration) || !Number.isFinite(parSeconds) || parSeconds <= 0 || parSeconds > 999.99)) {
+      alert("Enter a countdown from 0.01 to 999.99 seconds in 00.00 format.");
       return;
     }
     const stage = {

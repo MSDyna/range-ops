@@ -18,6 +18,13 @@
   --font: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Oswald', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Shared theme aliases used by the feature-specific stylesheets. */
+  --panel: var(--bg-card);
+  --line: var(--border);
+  --muted: var(--text-muted);
+  --gold: var(--text-gold);
+  --font-heading: var(--font-display);
+  --font-numeric: var(--font-mono);
 }
 
 * {

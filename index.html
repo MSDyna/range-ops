@@ -26,9 +26,10 @@
     <div class="home-card-grid">
       <button class="tile home-card" id="courses" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><path d="M9 3h6v4H9zM8 12h8M8 16h8"/></svg><span><b>Qualifications</b></span><span class="home-card-arrow">›</span></button>
       <button class="tile home-card" id="drillLibraryLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v14H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 7h12M7 10h6M7 13h5"/><path d="M7 20h9"/><circle cx="16.5" cy="15.5" r="4"/><path d="m19.5 18.5 2 2"/></svg><span><b>Drill Library</b></span><span class="home-card-arrow">›</span></button>
+      
     </div>
   </div>
-  <div class="home-group">
+    <div class="home-group">
     <h3 class="home-group-title">TRAINING DEVELOPMENT</h3>
     <div class="home-card-grid">
       <button class="tile home-card" id="dryFireTrainingLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v14H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 7h12M7 10h6M7 13h5"/><path d="M7 20h9"/></svg><span><b>Dry Fire Training</b></span><span class="home-card-arrow">›</span></button>
@@ -60,13 +61,14 @@
   </div>
 </section>
 
+
 <section id="drillLibraryScreen" class="hidden">
   <button class="back" id="drillBackHome" type="button">‹ Home</button>
   <h2>Drill Library</h2>
   <p class="muted">Browse saved drill reference cards.</p>
   <p class="tiny muted" id="builtinUnavailable" hidden>Built-in drill references are temporarily unavailable. You can still view, search, and add your own saved references.</p>
   <input class="drill-search" id="drillSearch" type="search" placeholder="Search drills by name..." aria-label="Search drills by name">
-  <div class="drill-category-tabs" role="group" aria-label="Drill categories"><button class="drill-category active" type="button" data-drill-category="All">All Drills</button><button class="drill-category" type="button" data-drill-category="Foundational Skills">Foundational Skills</button><button class="drill-category" type="button" data-drill-category="Movement & Transitions">Movement & Transitions</button><button class="drill-category" type="button" data-drill-category="Team">Team</button></div>
+  <div class="drill-category-tabs" role="group" aria-label="Drill categories"><button class="drill-category active" type="button" data-drill-category="All">All Drills</button><button class="drill-category" type="button" data-drill-category="Foundational Skills">Foundational Skills</button><button class="drill-category" type="button" data-drill-category="Movement &amp; Transitions">Movement &amp; Transitions</button><button class="drill-category" type="button" data-drill-category="Team">Team</button></div>
   <div class="drill-actions"><button class="primary" id="drillAdd" type="button">+ Add Drill Reference</button></div>
   <div id="drillEntries" class="course-list"></div>
   <p class="tiny muted">References are saved locally on this device. They are not synced between devices.</p>
@@ -75,7 +77,7 @@
   <button class="back" id="drillCancel" type="button">‹ Drill Library</button>
   <p class="gold">DRILL REFERENCE</p><h2 id="drillEditorTitle">Add Drill Reference</h2>
   <form id="drillForm" class="drill-form">
-    <label>Category<select id="drillCategory" required><option value="Foundational Skills">Foundational Skills</option><option value="Movement & Transitions">Movement & Transitions</option><option value="Team">Team</option></select></label>
+    <label>Category<select id="drillCategory" required><option value="Foundational Skills">Foundational Skills</option><option value="Movement &amp; Transitions">Movement &amp; Transitions</option><option value="Team">Team</option></select></label>
     <label>Drill Name<input id="drillName" maxlength="90" required placeholder="Enter a title"></label>
     <label>Setup & Targets<textarea id="drillSetupTargets" maxlength="1200"></textarea></label>
     <label>Round Count & Gear<textarea id="drillRoundGear" maxlength="1200"></textarea></label>
@@ -93,36 +95,181 @@
   <div class="drill-actions"><button class="primary" id="drillEdit" type="button">Edit Reference</button></div>
 </section>
 
-<!-- Additional sections follow the original structure exactly for full compatibility -->
-<!-- For the complete app, paste the remaining original section HTML here -->
+<section id="hitFactorScreen" class="hidden"><button class="back" data-home type="button">‹ Home</button><h2>Hit Factor Calculator</h2><p class="muted">Enter the total points earned and the elapsed time in seconds. Hit factor is points divided by time.</p><div class="hit-factor-card"><fieldset class="hf-breakdown"><legend>Optional hit breakdown</legend><p class="tiny muted">Enter hit counts to calculate points automatically, or skip this section and enter total points below.</p><div class="hf-hit-grid"><label for="hfAlpha">Alpha <span>5 points each</span><input id="hfAlpha" data-hf="alpha" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfCharlie">Charlie <span>3 points each</span><input id="hfCharlie" data-hf="charlie" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfDelta">Delta <span>1 point each</span><input id="hfDelta" data-hf="delta" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label></div><fieldset class="hf-breakdown"><legend>Penalties</legend><div class="hf-hit-grid"><label for="hfMisses">Misses <span>−10 points each</span><input id="hfMisses" data-hf="misses" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfNoShoots">No-shoots <span>−10 points each</span><input id="hfNoShoots" data-hf="noShoots" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label></div></fieldset></fieldset><label for="hfPoints">Total points</label><input id="hfPoints" data-hf="points" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120"><div class="hf-time-strings" data-hf-time-strings><div class="hf-time-row" data-hf-time-row><label for="hfTime">String 1 time (seconds)</label><input id="hfTime" data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45"></div></div><button class="secondary" data-hf="addTimeString" type="button">Add string</button><div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong id="hfResult" data-hf="result">—</strong><small id="hfExplanation" data-hf="explanation">Enter points and time to calculate.</small></div><button class="secondary" id="hfClear" data-hf="clear" type="button">Clear</button></div><p class="tiny muted">Formula: total points ÷ total time across strings = hit factor (points per second).</p></section>
+
+<section id="shotTimerScreen" class="hidden timer-screen" aria-label="Shot timer">
+  <button class="back" data-home type="button">‹ Home</button>
+  <h2 class="shot-timer-title">Shot Timer</h2>
+
+  <div class="timer-interface" data-shot-timer>
+    <div class="timer-interface-header">
+      <span>SHOT TIMER</span>
+      <span class="interface-status" data-shot-status>READY</span>
+    </div>
+
+    <div class="timer-interface-display" data-shot-display>00.00</div>
+
+    <div class="shot-stats" data-shot-stats>
+      <div><span>FIRST</span><strong data-shot-first>—</strong></div>
+      <div><span>TOTAL</span><strong data-shot-total>—</strong></div>
+      <div><span>AVG</span><strong data-shot-avg>—</strong></div>
+      <div><span>SHOTS</span><strong data-shot-count>0</strong></div>
+    </div>
+
+    <div class="shot-options-top">
+      <label>
+        <input type="checkbox" role="switch" data-shot-par>
+        Par Time
+      </label>
+      <label class="shot-par-time-label">
+        Par (s)
+        <input class="timer-duration-input" type="text" inputmode="decimal" value="5.00" data-shot-par-time aria-label="Par time in seconds">
+      </label>
+      <label>
+        <input type="checkbox" role="switch" data-shot-delayed>
+        Delayed Start
+      </label>
+    </div>
+
+    <div class="timer-interface-actions timer-controls">
+      <button class="primary" type="button" data-shot-start>START</button>
+    </div>
+
+    <div class="shot-list-wrap">
+      <div class="shot-list-header">SPLITS</div>
+      <ol class="shot-list" data-shot-list></ol>
+    </div>
+
+    <div class="shot-sensitivity-block">
+      <label class="shot-sensitivity">
+        Sensitivity
+        <input type="range" min="1" max="10" value="4" data-shot-sensitivity>
+      </label>
+      <p class="tiny muted shot-help">Lower = fewer false triggers. Hold phone near shooter.</p>
+    </div>
+  </div>
+</section>
+
+<section id="safetyView" class="hidden"><button class="back" data-home>‹ Home</button><p class="gold">SAFETY REFERENCE</p><h2>Four Fundamental Safety Rules</h2><div class="rule-list"><article><b>1</b><div><h3>Know the status of your weapon at all times.</h3></div></article><article><b>2</b><div><h3>Keep your finger off the trigger until the proper sighting confirmation is acquired.</h3></div></article><article><b>3</b><div><h3>Do not muzzle anything you are not willing to destroy.</h3></div></article><article><b>4</b><div><h3>Consider your targets backdrop, what's between the muzzle and the target, and to the flanks.</h3></div></article></div></section>
+<section id="medicalView" class="hidden"><button class="back" data-home>‹ Home</button><p class="gold">PRE-EVENT CHECKLIST</p><h2>Medical Briefing</h2><p class="muted">Enter the range-specific information for the event.</p>
+<div class="briefing-group"><h3>Range Identification</h3><div class="field-group"><label for="rangeAddress">Range address</label><textarea id="rangeAddress" rows="2" placeholder="Enter the full range address"></textarea></div><div class="field-group"><label for="landingCoordinates">Emergency landing coordinates</label><input id="landingCoordinates" type="text" placeholder="Enter verified coordinates"></div></div>
+<div class="briefing-group"><h3>Medical Equipment</h3><div class="field-group"><label for="traumaBagLocation">Trauma bag location</label><input id="traumaBagLocation" type="text" placeholder="Identify the location"></div></div>
+<div class="briefing-group"><h3>Medical Considerations</h3><div class="field-group"><label for="knownAllergies">Known allergies</label><textarea id="knownAllergies" rows="2" placeholder="Record known allergies or enter “None reported”"></textarea></div></div>
+<div class="briefing-group"><h3>Weather Hazards</h3><div class="field-group"><label for="weatherHazards">Weather and environmental hazards</label><textarea id="weatherHazards" rows="3" placeholder="Record forecast conditions and relevant hazards"></textarea></div></div>
+<div class="briefing-group"><h3>Medical Evacuation</h3><div class="field-group"><label for="evacVehicle">Medical evacuation vehicle</label><input id="evacVehicle" type="text" placeholder="Identify the vehicle and its location"></div><div class="field-group"><label for="evacKeys">Vehicle keys location</label><input id="evacKeys" type="text" placeholder="Identify where the keys are kept"></div></div>
+<div class="briefing-actions"><button class="secondary" id="newMedicalBriefing" type="button">Start New Briefing / Reset</button></div><p class="tiny muted">Information saves automatically on this device and remains until Start New Briefing / Reset is pressed. Verify all information with the event's designated medical lead.</p></section>
+<section id="courseList" class="hidden">
+  <button class="back" data-home>‹ Home</button>
+  <h2>Qualifications</h2>
+  <p class="muted">Create your own qualifications or import a qualification library shared by another instructor or agency.</p>
+  <div class="qualification-toolbar">
+    <button class="primary" id="addQualification" type="button">+ Create Qualification</button>
+    <button class="secondary" id="importQualifications" type="button">Import</button>
+    <button class="secondary" id="exportQualifications" type="button">Export All</button>
+    <input id="qualificationImportFile" type="file" accept=".fieldops,.json,application/json" multiple hidden>
+  </div>
+  <div id="courseButtons" class="course-list"></div>
+  <p class="tiny muted">Qualifications are saved locally on this device. Export them to move or share them with another Range Ops user.</p>
+</section>
+<section id="courseDetail" class="hidden">
+  <button class="back" id="backCourses">‹ Qualifications</button>
+  <p class="gold">QUALIFICATION</p><h2 id="courseTitle"></h2><p class="muted" id="courseMeta"></p>
+  <div class="note"><b>QUALIFICATION STANDARD</b><p id="courseStandard"></p></div>
+  <div class="qualification-actions">
+    <button class="secondary" id="editQualification" type="button">Edit Qualification</button>
+    <button class="secondary" id="addStage" type="button">+ Add Stage</button>
+    <button class="secondary" id="exportQualification" type="button">Export</button>
+    <button class="secondary danger" id="deleteQualification" type="button">Delete</button>
+  </div>
+  <div class="section-head"><h3>Stages</h3></div>
+  <div id="stages" class="course-list"></div>
+  <p class="tiny muted">Each stage can have its own description and configurable countdown timer.</p>
+</section>
+<section id="stageDetail" class="hidden">
+  <button class="back" id="backStage">‹ Back to qualification</button>
+  <p class="gold">STAGE REFERENCE</p><h2 id="stageHeading">Stage</h2>
+  <div class="note"><b>STAGE BRIEFING</b><p id="stageDescriptionDisplay"></p></div>
+  <div class="qualification-actions">
+    <button class="secondary" id="editStage" type="button">Edit Stage</button>
+    <button class="secondary danger" id="deleteStage" type="button">Delete Stage</button>
+  </div>
+  <div class="timer-interface stage-timer-interface stage-clock" data-stage-countdown><div class="timer-interface-header"><span>STAGE TIMER</span><span class="interface-status" data-timer-status>READY</span></div><div class="timer-interface-display stage-clock-display" data-timer-display>00.00</div><label class="timer-duration-label">Enter Duration<input class="timer-duration-input" data-timer-duration type="text" inputmode="decimal" value="0" aria-label="Stage timer duration in seconds, hundredths optional"></label><div class="timer-interface-actions"><button type="button" data-timer-start>START</button><button type="button" data-timer-reset>RESET</button></div><div class="stage-timer-interface-footer">GENERAL-PURPOSE COUNTDOWN</div></div>
+<div class="stage-navigation"><button class="secondary" id="previousStage" type="button">‹ Previous Stage</button><button class="primary" id="nextStage" type="button">Continue to Next Stage ›</button></div>
+</section>
+
+<section id="qualificationEditor" class="hidden">
+  <button class="back" id="qualificationEditorCancel" type="button">‹ Back</button>
+  <p class="gold">QUALIFICATION SETUP</p><h2 id="qualificationEditorHeading">Create Qualification</h2>
+  <form id="qualificationForm" class="qualification-form">
+    <label>Qualification Name<input id="qualificationName" type="text" maxlength="100" required placeholder="Enter qualification name"></label>
+    <label>Round Count / Summary<input id="qualificationRounds" type="text" maxlength="120" placeholder="Optional"></label>
+    <label>Qualification Standard<textarea id="qualificationStandard" rows="3" maxlength="600" placeholder="Optional score or completion standard"></textarea></label>
+    <div class="qualification-actions">
+      <button class="primary" type="submit">Save Qualification</button>
+      <button class="secondary" id="qualificationFormCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section id="stageEditor" class="hidden">
+  <button class="back" id="stageEditorCancel" type="button">‹ Back</button>
+  <p class="gold">STAGE SETUP</p><h2 id="stageEditorHeading">Add Stage</h2>
+  <form id="stageForm" class="qualification-form">
+    <label>Stage Name<input id="stageName" type="text" maxlength="100" required placeholder="Enter stage name"></label>
+    <label>Stage Description<textarea id="stageDescription" rows="5" maxlength="2400" placeholder="Enter stage briefing or notes"></textarea></label>
+    <label>Countdown Duration (seconds)<input id="stageParSeconds" type="number" min="0" max="999.99" step="0.01" inputmode="decimal" placeholder="Leave blank for no preset"></label>
+    <p class="tiny muted">The stage timer remains a general-purpose countdown. The duration can be changed from the stage page at any time.</p>
+    <div class="qualification-actions">
+      <button class="primary" type="submit">Save Stage</button>
+      <button class="secondary" id="stageFormCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section id="dryFireHome" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">PROGRESSIVE LEARNING PROGRAM</p><h2>Dry Fire Training</h2><p class="muted">Build understanding, consistency, and better training habits. Follow the recommended path or open any lesson independently.</p>
+<div class="training-progress-card"><div class="training-progress-heading"><strong>Program progress</strong><span id="dryFireProgressLabel">0 of 4 lessons</span></div><div class="training-progress-track"><span id="dryFireProgressBar"></span></div></div>
+<div class="training-action-grid"><button class="secondary" id="dryFireJournalLink" type="button">Open Training Journal</button><button class="secondary" id="dryFireChallengesLink" type="button">Challenges & Goals</button></div>
+<h3 class="training-section-heading">Learning path</h3><div id="dryFireLessons" class="course-list"></div>
+<div class="training-resource-card"><h3>Video references</h3><p>Topic-specific video searches for additional instruction. Review sources critically and follow established safety procedures.</p><div id="dryFireVideoLinks" class="training-link-list"></div></div>
+</section>
+<section id="dryFireLesson" class="hidden training-center"><button class="back" id="dryFireLessonBack" type="button">‹ Dry Fire Training</button><p class="gold">DRY FIRE LESSON</p><h2 id="dryFireLessonTitle"></h2><div id="dryFireLessonContent"></div><div class="training-lesson-actions"><button class="secondary" id="dryFireLessonJournal" type="button">Add to Training Journal</button><button class="primary" id="dryFireLessonComplete" type="button">Mark Lesson Complete</button></div></section>
+<section id="liveFireHome" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">PRACTICE & PERFORMANCE</p><h2>Live Fire Training</h2><p class="muted">Use the same skill categories from the Dry Fire Program to organize live-fire practice, observations, and performance reviews.</p>
+<div class="training-progress-card"><div class="training-progress-heading"><strong>Training history</strong><span id="liveFireSessionCount">0 sessions recorded</span></div><p class="tiny muted">Dry-fire and live-fire entries share one journal.</p></div>
+<h3 class="training-section-heading">Training focus</h3><div class="training-topic-grid">
+<button class="training-topic" data-live-skill="Grip & Connection" type="button"><strong>Grip & Connection</strong><span>Consistency and repeatability</span></button>
+<button class="training-topic" data-live-skill="Visual Discipline" type="button"><strong>Visual Discipline</strong><span>Attention and visual processing</span></button>
+<button class="training-topic" data-live-skill="Trigger Control" type="button"><strong>Trigger Control</strong><span>Consistency and evaluation</span></button>
+<button class="training-topic" data-live-skill="Performance Review" type="button"><strong>Performance Review</strong><span>Review results and identify trends</span></button></div>
+<div class="training-action-grid"><button class="primary" id="liveFireLogSession" type="button">Log Live Fire Session</button><button class="secondary" id="liveFireJournalLink" type="button">View Training Journal</button></div>
+<div class="training-resource-card"><h3>Connect the training</h3><p>Use live fire to evaluate skill development and identify new observations. Take those observations into dry fire to refine performance, build consistency, and work on areas that need improvement. Return to live fire to assess progress.</p></div>
+</section>
+<section id="trainingJournal" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">ONE JOURNAL • ALL TRAINING</p><h2>Training Journal</h2><p class="muted">Dry-fire and live-fire sessions share one history and the same skill categories.</p>
+<form id="trainingJournalForm" class="training-journal-form"><h3 id="journalFormHeading">Record a training session</h3><div class="training-form-grid">
+<label>Date<input id="journalDate" type="date" required></label><label>Session type<select id="journalType" required><option>Dry Fire</option><option>Live Fire</option></select></label>
+<label class="training-full">Training focus<select id="journalSkill" required><option>Grip & Connection</option><option>Visual Discipline</option><option>Trigger Control</option><option>Movement, Entry/Exit</option><option>Performance Review</option></select></label>
+<label class="training-full">Session goal<textarea id="journalGoal" rows="2" maxlength="600" placeholder="What did you want to work on?"></textarea></label>
+<label class="training-full">Observations<textarea id="journalObservations" rows="3" maxlength="1200" placeholder="What did you notice during the session?"></textarea></label>
+<label class="training-full">What went well?<textarea id="journalWins" rows="2" maxlength="600"></textarea></label>
+<label class="training-full">What needs improvement?<textarea id="journalImprove" rows="2" maxlength="600"></textarea></label>
+<label class="training-full">Next training objective<textarea id="journalNext" rows="2" maxlength="600"></textarea></label>
+</div><div class="training-form-actions"><button class="primary" type="submit" id="journalSaveButton">Save Session</button><button class="secondary" type="button" id="journalCancelEdit" hidden>Cancel Edit</button></div></form>
+<div class="training-form-actions"><button class="secondary" type="button" id="exportTrainingData">Export My Training Data</button><button class="secondary" type="button" id="importTrainingData">Import Backup</button><input id="importTrainingBackupFile" type="file" accept=".json,application/json" hidden></div><p class="tiny muted">Download a backup or restore one from a previously exported Range Ops JSON file. Importing replaces the journal, custom drills, drill notes, performance logs, and lesson progress currently stored on this device.</p>
+<div class="training-journal-toolbar"><h3>Session history</h3><select id="journalFilter" aria-label="Filter journal entries"><option value="All">All sessions</option><option>Dry Fire</option><option>Live Fire</option></select></div><div id="trainingJournalEntries" class="training-journal-entries"></div><p class="tiny muted">Journal entries are stored locally on this device and are not automatically synced to other devices.</p>
+</section>
+<section id="trainingChallenges" class="hidden training-center"><button class="back" id="challengesBack" type="button">‹ Dry Fire Training</button><p class="gold">CONSISTENCY & DEVELOPMENT</p><h2>Challenges & Goals</h2><p class="muted">Milestones that encourage deliberate practice, reflection, and continuity between dry-fire and live-fire training.</p><div id="trainingChallengeList" class="training-challenge-list"></div><button class="secondary" id="challengesJournalLink" type="button">Open Training Journal</button></section>
 
 </main>
 <div id="easterEggMessage" class="easter-egg-message" role="status" aria-live="polite" hidden>Developed by Michael South<br>🖕😎</div>
-<footer><div class="footer-brand"><img src="assets/msd-mark-transparent.png" alt="Michael South Dynamics"></div><span>Reference & timer</span></footer>
-<script>
-  // Hide splash after load for demo
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      const splash = document.getElementById('appSplash');
-      if (splash) splash.classList.add('hidden');
-    }, 800);
-  });
-  // Basic navigation demo for home cards (replace with real app.js)
-  document.querySelectorAll('.home-card').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.getElementById('home').classList.add('hidden');
-      // Show corresponding screen if exists, else just log
-      const id = btn.id;
-      if (id === 'drillLibraryLink') document.getElementById('drillLibraryScreen').classList.remove('hidden');
-      // Add more mappings as needed
-    });
-  });
-  document.querySelectorAll('.back').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
-      document.getElementById('home').classList.remove('hidden');
-    });
-  });
-</script>
+<footer><div class="footer-brand"><img src="assets/msd-mark-transparent.png" alt="Michael South Dynamics"></div><span>Reference &amp; timer</span></footer>
+<script src="app.js"></script>
+<script src="qualifications.js"></script>
+<script src="training-center.js"></script>
+<script src="drills.js"></script>
+<script src="drill-library.js"></script>
+<script src="stage-timer.js"></script>
+<script src="shot-timer.js"></script>
 </body>
 </html>
